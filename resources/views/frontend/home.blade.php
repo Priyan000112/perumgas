@@ -3,23 +3,24 @@
 @section('title', 'Beranda - RT/RW Management')
 
 @section('content')
-<div class="hero-section-bg" style="background-image: url('{{ asset('images/Jakarta.jpg') }}');">
-    <div class="hero-overlay"></div>
-    <div class="container position-relative">
-        <div class="row align-items-center min-vh-60">
-            <div class="col-lg-8 mx-auto text-center">
-                <div class="hero-content">
-                    <h1 class="display-3 fw-bold mb-4 animate-fade-in">Selamat Datang di Website RT/RW</h1>
-                    <p class="lead mb-4 animate-fade-in-delay fs-4">Sistem informasi dan administrasi untuk warga RT/RW</p>
+<!-- Hero Section with Purple Gradient -->
+<div style="position: relative; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 70vh; display: flex; align-items: center;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.85) 0%, rgba(118, 75, 162, 0.85) 100%);"></div>
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center text-white">
+                <div style="animation: fadeInUp 1s ease-out;">
+                    <h1 class="display-3 fw-bold mb-4" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.3);">Selamat Datang di Website RT/RW</h1>
+                    <p class="lead mb-4 fs-4" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.3);">Sistem informasi dan administrasi untuk warga RT/RW</p>
                     @auth
-                        <a href="{{ route('pengajuan-surat.create') }}" class="btn btn-hero btn-lg animate-fade-in-delay-2 me-3">
+                        <a href="{{ route('pengajuan-surat.create') }}" class="btn btn-lg me-3" style="background: white; color: #667eea; font-weight: 700; padding: 14px 32px; border-radius: 50px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.2)';">
                             <i class="fas fa-paper-plane me-2"></i>Ajukan Surat
                         </a>
                     @else
-                        <a href="{{ route('login') }}" class="btn btn-hero btn-lg animate-fade-in-delay-2 me-3">
+                        <a href="{{ route('login') }}" class="btn btn-lg me-3" style="background: white; color: #667eea; font-weight: 700; padding: 14px 32px; border-radius: 50px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); transition: all 0.3s;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.3)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.2)';">
                             <i class="fas fa-sign-in-alt me-2"></i>Login
                         </a>
-                        <a href="{{ route('register') }}" class="btn btn-hero-outline btn-lg animate-fade-in-delay-2">
+                        <a href="{{ route('register') }}" class="btn btn-lg" style="background: transparent; color: white; border: 2px solid white; font-weight: 700; padding: 14px 32px; border-radius: 50px; transition: all 0.3s;" onmouseover="this.style.background='white'; this.style.color='#667eea';" onmouseout="this.style.background='transparent'; this.style.color='white';">
                             <i class="fas fa-user-plus me-2"></i>Daftar
                         </a>
                     @endauth
@@ -29,40 +30,47 @@
     </div>
 </div>
 
-<div class="features-section">
-    <div class="features-overlay"></div>
-    <div class="container my-5 position-relative">
+<!-- Features Section with Monas Background -->
+<div style="position: relative; background-image: url('{{ asset('images/monas.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed; padding: 80px 0;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.92) 0%, rgba(118, 75, 162, 0.92) 100%);"></div>
+    <div class="container position-relative" style="z-index: 2;">
         <div class="row">
             <div class="col-md-4 mb-4">
-                <div class="card h-100 feature-card">
-                    <div class="card-body text-center">
-                        <i class="fas fa-newspaper display-4 text-primary"></i>
-                        <h5 class="card-title mt-3">Berita & Pengumuman</h5>
-                        <p class="card-text">Informasi terbaru seputar kegiatan RT/RW</p>
-                        <a href="{{ route('berita.index') }}" class="btn btn-primary">Lihat Berita</a>
+                <div class="card h-100" style="border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); transition: all 0.3s; background: white;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 50px rgba(0,0,0,0.25)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 40px rgba(0,0,0,0.15)';">
+                    <div class="card-body text-center p-4">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                            <i class="fas fa-newspaper" style="font-size: 32px; color: white;"></i>
+                        </div>
+                        <h5 class="card-title mt-3 fw-bold">Berita & Pengumuman</h5>
+                        <p class="card-text text-muted">Informasi terbaru seputar kegiatan RT/RW</p>
+                        <a href="{{ route('berita.index') }}" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 50px; padding: 10px 30px; font-weight: 600;">Lihat Berita</a>
                     </div>
                 </div>
             </div>
             <div class="col-md-4 mb-4">
-                <div class="card h-100 feature-card">
-                    <div class="card-body text-center">
-                        <i class="fas fa-chart-line display-4 text-success"></i>
-                        <h5 class="card-title mt-3">Laporan Keuangan</h5>
-                        <p class="card-text">Transparansi keuangan RT/RW</p>
-                        <a href="{{ route('laporan-keuangan.index') }}" class="btn btn-success">Lihat Laporan</a>
+                <div class="card h-100" style="border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); transition: all 0.3s; background: white;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 50px rgba(0,0,0,0.25)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 40px rgba(0,0,0,0.15)';">
+                    <div class="card-body text-center p-4">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                            <i class="fas fa-chart-line" style="font-size: 32px; color: white;"></i>
+                        </div>
+                        <h5 class="card-title mt-3 fw-bold">Laporan Keuangan</h5>
+                        <p class="card-text text-muted">Transparansi keuangan RT/RW</p>
+                        <a href="{{ route('laporan-keuangan.index') }}" class="btn btn-success" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%); border: none; border-radius: 50px; padding: 10px 30px; font-weight: 600;">Lihat Laporan</a>
                     </div>
                 </div>
             </div>
             <div class="col-md-4 mb-4">
-                <div class="card h-100 feature-card">
-                    <div class="card-body text-center">
-                        <i class="fas fa-file-signature display-4 text-warning"></i>
-                        <h5 class="card-title mt-3">Pengajuan Surat</h5>
-                        <p class="card-text">Ajukan surat domisili, pengantar, dll</p>
+                <div class="card h-100" style="border: none; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); transition: all 0.3s; background: white;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 50px rgba(0,0,0,0.25)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 40px rgba(0,0,0,0.15)';">
+                    <div class="card-body text-center p-4">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #FFD93D 0%, #F6D365 100%); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                            <i class="fas fa-file-signature" style="font-size: 32px; color: #2D3436;"></i>
+                        </div>
+                        <h5 class="card-title mt-3 fw-bold">Pengajuan Surat</h5>
+                        <p class="card-text text-muted">Ajukan surat domisili, pengantar, dll</p>
                         @auth
-                            <a href="{{ route('pengajuan-surat.create') }}" class="btn btn-warning">Ajukan Surat</a>
+                            <a href="{{ route('pengajuan-surat.create') }}" class="btn btn-warning" style="background: linear-gradient(135deg, #FFD93D 0%, #F6D365 100%); border: none; border-radius: 50px; padding: 10px 30px; font-weight: 600; color: #2D3436;">Ajukan Surat</a>
                         @else
-                            <a href="{{ route('login') }}" class="btn btn-warning">Login Dulu</a>
+                            <a href="{{ route('login') }}" class="btn btn-warning" style="background: linear-gradient(135deg, #FFD93D 0%, #F6D365 100%); border: none; border-radius: 50px; padding: 10px 30px; font-weight: 600; color: #2D3436;">Login Dulu</a>
                         @endauth
                     </div>
                 </div>
@@ -71,7 +79,8 @@
     </div>
 </div>
 
-<div class="content-section">
+<!-- Content Section -->
+<div style="background: #f8f9fa; padding: 60px 0;">
     
     @if($beritaTerbaru->count() > 0)
     <div class="container my-5 position-relative">
