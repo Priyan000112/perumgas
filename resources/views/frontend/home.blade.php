@@ -31,8 +31,8 @@
 </div>
 
 <!-- Features Section with Monas Background -->
-<div style="position: relative; background-image: url('{{ asset('images/monas.jpg') }}'); background-size: cover; background-position: center; background-attachment: fixed; padding: 80px 0;">
-    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(102, 126, 234, 0.92) 0%, rgba(118, 75, 162, 0.92) 100%);"></div>
+<div style="position: relative; background-image: url('{{ asset('images/monas.jpg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; padding: 80px 0;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(102, 126, 234, 0.95);"></div>
     <div class="container position-relative" style="z-index: 2;">
         <div class="row">
             <div class="col-md-4 mb-4">
