@@ -6,21 +6,86 @@
     <title>@yield('title', 'RT/RW Management')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pistachio:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     @vite(['resources/css/app.css'])
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .navbar-dark { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; box-shadow: 0 4px 20px rgba(123, 104, 238, 0.3); }
-        .card { border: none; border-radius: 15px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12); }
-        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; box-shadow: 0 4px 15px rgba(123, 104, 238, 0.3); }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(123, 104, 238, 0.4); }
-        .btn-success { background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%); border: none; }
-        .btn-warning { background: linear-gradient(135deg, #FFD93D 0%, #F6D365 100%); border: none; color: #2D3436; }
-        .btn-danger { background: linear-gradient(135deg, #FF6B9D 0%, #F093FB 100%); border: none; }
-        footer { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 -4px 20px rgba(123, 104, 238, 0.2); }
+        body { 
+            font-family: 'Pistachio', 'Inter', sans-serif; 
+            background: #f8f9fa;
+        }
+        .navbar-dark { 
+            background: linear-gradient(135deg, #00563B 0%, #003D2B 100%) !important; 
+            box-shadow: 0 4px 20px rgba(0, 86, 59, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        .navbar-brand {
+            color: #D4AF37 !important;
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .nav-link:hover {
+            color: #D4AF37 !important;
+            transform: translateY(-2px);
+        }
+        .card { 
+            border: none; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); 
+            transition: all 0.3s ease;
+            background: white;
+            overflow: hidden;
+        }
+        .card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); 
+        }
+        .btn-primary { 
+            background: linear-gradient(135deg, #00563B 0%, #003D2B 100%); 
+            border: none; 
+            box-shadow: 0 4px 15px rgba(0, 86, 59, 0.3);
+            color: white;
+            font-weight: 700;
+            padding: 12px 30px;
+            border-radius: 50px;
+        }
+        .btn-primary:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 6px 20px rgba(0, 86, 59, 0.4);
+            background: linear-gradient(135deg, #003D2B 0%, #00563B 100%);
+        }
+        .btn-success { 
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%); 
+            border: none;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+        .btn-warning { 
+            background: linear-gradient(135deg, #FFD93D 0%, #F6D365 100%); 
+            border: none; 
+            color: #2D3436; 
+        }
+        .btn-danger { 
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); 
+            border: none;
+            color: white;
+        }
+        footer { 
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); 
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        footer p {
+            color: #D4AF37;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>

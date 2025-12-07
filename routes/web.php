@@ -36,13 +36,14 @@ Route::middleware('auth')->prefix('pengajuan-surat')->name('pengajuan-surat.')->
     Route::post('/', [FrontendPengajuanSuratController::class, 'store'])->name('store');
     Route::get('/status', [FrontendPengajuanSuratController::class, 'status'])->name('status');
     Route::delete('/{id}/cancel', [FrontendPengajuanSuratController::class, 'cancel'])->name('cancel');
+    Route::get('/{id}/print', [FrontendPengajuanSuratController::class, 'print'])->name('print');
 });
 
 // Backend Routes (Admin)
 Route::middleware(['auth', 'admin'])->prefix('backend')->name('backend.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('berita', BeritaController::class);
+    Route::resource('berita', BeritaController::class)->parameters(['berita' => 'berita']);
     Route::resource('laporan-keuangan', LaporanKeuanganController::class);
     Route::resource('kegiatan', KegiatanController::class);
     Route::resource('users', UserController::class);
@@ -55,5 +56,34 @@ Route::middleware(['auth', 'admin'])->prefix('backend')->name('backend.')->group
         Route::get('/{pengajuanSurat}/print', [PengajuanSuratController::class, 'print'])->name('print');
     });
 });
+
+// Admin Login Routes
+Route::get('/admin/login', function () {
+    return view('auth.admin-login');
+})->name('admin.login');
+
+Route::post('/admin/login', function (\Illuminate\Http\Request $request) {
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
+
+    if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        $request->session()->regenerate();
+        
+        // Check if user is admin
+        if (auth()->user()->isAdmin()) {
+            return redirect()->intended(route('backend.dashboard'));
+        }
+        
+        // If not admin, logout and redirect back with error
+        Auth::logout();
+        return back()->with('error', 'Akses ditolak. Anda bukan administrator.');
+    }
+
+    return back()->withErrors([
+        'email' => 'Email atau password salah.',
+    ])->onlyInput('email');
+})->name('admin.login.post');
 
 require __DIR__.'/auth.php';

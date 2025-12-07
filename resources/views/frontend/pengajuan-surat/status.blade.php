@@ -43,7 +43,7 @@
                                 </button>
                                 
                                 @if($item->status == 'disetujui')
-                                    <a href="{{ route('backend.pengajuan-surat.print', $item->id) }}" 
+                                    <a href="{{ route('pengajuan-surat.print', $item->id) }}" 
                                        class="btn btn-sm btn-success" target="_blank">
                                         <i class="fas fa-download"></i> Download
                                     </a>

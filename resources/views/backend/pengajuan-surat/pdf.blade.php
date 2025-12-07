@@ -4,43 +4,62 @@
     <meta charset="UTF-8">
     <title>{{ $pengajuanSurat->getJenisSuratLabel() }}</title>
     <style>
+        @page {
+            margin: 20mm;
+        }
         body {
             font-family: Arial, sans-serif;
-            margin: 40px;
-            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            line-height: 1.4;
+            font-size: 12pt;
         }
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             border-bottom: 3px solid #000;
-            padding-bottom: 10px;
+            padding-bottom: 8px;
         }
         .header h2 {
-            margin: 5px 0;
+            margin: 3px 0;
+            font-size: 14pt;
+        }
+        .header p {
+            margin: 3px 0;
+            font-size: 11pt;
         }
         .nomor {
             text-align: center;
-            margin: 20px 0;
+            margin: 15px 0;
         }
         .content {
-            margin: 30px 0;
+            margin: 15px 0;
             text-align: justify;
         }
+        .content p {
+            margin: 8px 0;
+        }
         .data-table {
-            margin: 20px 0 20px 50px;
+            margin: 15px 0 15px 50px;
         }
         .data-table tr td {
-            padding: 5px;
+            padding: 3px;
             vertical-align: top;
         }
         .ttd {
-            margin-top: 50px;
+            margin-top: 30px;
             float: right;
             text-align: center;
             width: 200px;
         }
+        .ttd p {
+            margin: 5px 0;
+        }
         .ttd-space {
-            height: 80px;
+            height: 60px;
+        }
+        .clear {
+            clear: both;
         }
     </style>
 </head>
@@ -104,5 +123,7 @@
         <div class="ttd-space"></div>
         <p><strong>{{ $pengajuanSurat->approver->name }}</strong></p>
     </div>
+    
+    <div class="clear"></div>
 </body>
 </html>

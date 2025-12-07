@@ -68,6 +68,9 @@ class PengajuanSuratController extends Controller
 
         $pdf = Pdf::loadView('backend.pengajuan-surat.pdf', compact('pengajuanSurat'));
 
-        return $pdf->download('surat-' . $pengajuanSurat->nomor_surat . '.pdf');
+        // Clean filename - remove / and \ characters
+        $filename = 'surat-' . str_replace(['/', '\\'], '-', $pengajuanSurat->nomor_surat) . '.pdf';
+
+        return $pdf->download($filename);
     }
 }
