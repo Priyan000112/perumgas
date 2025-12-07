@@ -36,12 +36,21 @@ class BeritaController extends Controller
 
         if ($request->hasFile('gambar')) {
             try {
-                $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
-                    'folder' => 'rtrw/berita'
-                ])->getSecurePath();
-                $validated['gambar'] = $uploadedFileUrl;
+                // Check if Cloudinary is configured via environment variables
+                if (env('CLOUDINARY_CLOUD_NAME') && env('CLOUDINARY_API_KEY') && env('CLOUDINARY_API_SECRET')) {
+                    $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                        'folder' => 'rtrw/berita'
+                    ])->getSecurePath();
+                    $validated['gambar'] = $uploadedFileUrl;
+                    \Log::info('Cloudinary upload success: ' . $uploadedFileUrl);
+                } else {
+                    // Cloudinary not configured, use local storage
+                    \Log::warning('Cloudinary not configured, using local storage');
+                    $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
+                }
             } catch (\Exception $e) {
                 // Fallback to local storage if Cloudinary fails
+                \Log::error('Cloudinary upload failed: ' . $e->getMessage());
                 $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
             }
         }
@@ -71,12 +80,21 @@ class BeritaController extends Controller
 
         if ($request->hasFile('gambar')) {
             try {
-                $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
-                    'folder' => 'rtrw/berita'
-                ])->getSecurePath();
-                $validated['gambar'] = $uploadedFileUrl;
+                // Check if Cloudinary is configured via environment variables
+                if (env('CLOUDINARY_CLOUD_NAME') && env('CLOUDINARY_API_KEY') && env('CLOUDINARY_API_SECRET')) {
+                    $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                        'folder' => 'rtrw/berita'
+                    ])->getSecurePath();
+                    $validated['gambar'] = $uploadedFileUrl;
+                    \Log::info('Cloudinary upload success: ' . $uploadedFileUrl);
+                } else {
+                    // Cloudinary not configured, use local storage
+                    \Log::warning('Cloudinary not configured, using local storage');
+                    $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
+                }
             } catch (\Exception $e) {
                 // Fallback to local storage if Cloudinary fails
+                \Log::error('Cloudinary upload failed: ' . $e->getMessage());
                 $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
             }
         }

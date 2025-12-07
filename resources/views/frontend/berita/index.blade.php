@@ -11,7 +11,7 @@
         <div class="col-md-6 mb-4">
             <div class="card h-100">
                 @if($item->gambar)
-                    <img src="{{ asset('storage/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->judul }}">
+                    <img src="{{ str_starts_with($item->gambar, 'http') ? $item->gambar : asset('storage/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->judul }}">
                 @endif
                 <div class="card-body">
                     <span class="badge bg-{{ $item->kategori == 'pengumuman' ? 'warning' : 'info' }}">

@@ -20,7 +20,7 @@
             <h1 class="mt-2">{{ $kegiatan->nama_kegiatan }}</h1>
 
             @if($kegiatan->gambar)
-                <img src="{{ asset('storage/' . $kegiatan->gambar) }}" class="img-fluid rounded mb-4" alt="{{ $kegiatan->nama_kegiatan }}">
+                <img src="{{ str_starts_with($kegiatan->gambar, 'http') ? $kegiatan->gambar : asset('storage/' . $kegiatan->gambar) }}" class="img-fluid rounded mb-4" alt="{{ $kegiatan->nama_kegiatan }}">
             @endif
 
             <div class="card mb-4">

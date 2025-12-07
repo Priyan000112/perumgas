@@ -325,7 +325,7 @@
                 <div style="background: linear-gradient(135deg, #00563B 0%, #003D2B 100%); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s; height: 100%;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.1)';">
                     @if($kegiatan->gambar)
                         <div style="height: 200px; overflow: hidden; position: relative;">
-                            <img src="{{ asset('storage/' . $kegiatan->gambar) }}" style="width: 100%; height: 100%; object-fit: cover;" alt="{{ $kegiatan->nama_kegiatan }}">
+                            <img src="{{ str_starts_with($kegiatan->gambar, 'http') ? $kegiatan->gambar : asset('storage/' . $kegiatan->gambar) }}" style="width: 100%; height: 100%; object-fit: cover;" alt="{{ $kegiatan->nama_kegiatan }}">
                             <div style="position: absolute; top: 15px; right: 15px;">
                                 <span style="background: #D4AF37; color: #1a1a1a; padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;">
                                     <i class="fas fa-calendar-check"></i> Upcoming

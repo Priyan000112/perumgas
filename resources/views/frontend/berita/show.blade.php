@@ -24,7 +24,7 @@
             </p>
 
             @if($berita->gambar)
-                <img src="{{ asset('storage/' . $berita->gambar) }}" class="img-fluid rounded mb-4" alt="{{ $berita->judul }}">
+                <img src="{{ str_starts_with($berita->gambar, 'http') ? $berita->gambar : asset('storage/' . $berita->gambar) }}" class="img-fluid rounded mb-4" alt="{{ $berita->judul }}">
             @endif
 
             <div class="content">
