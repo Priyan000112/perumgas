@@ -35,10 +35,15 @@ class KegiatanController extends Controller
         $validated['created_by'] = auth()->id();
 
         if ($request->hasFile('gambar')) {
-            $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
-                'folder' => 'rtrw/kegiatan'
-            ])->getSecurePath();
-            $validated['gambar'] = $uploadedFileUrl;
+            try {
+                $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                    'folder' => 'rtrw/kegiatan'
+                ])->getSecurePath();
+                $validated['gambar'] = $uploadedFileUrl;
+            } catch (\Exception $e) {
+                // Fallback to local storage if Cloudinary fails
+                $validated['gambar'] = $request->file('gambar')->store('kegiatan', 'public');
+            }
         }
 
         Kegiatan::create($validated);
@@ -65,10 +70,15 @@ class KegiatanController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
-                'folder' => 'rtrw/kegiatan'
-            ])->getSecurePath();
-            $validated['gambar'] = $uploadedFileUrl;
+            try {
+                $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                    'folder' => 'rtrw/kegiatan'
+                ])->getSecurePath();
+                $validated['gambar'] = $uploadedFileUrl;
+            } catch (\Exception $e) {
+                // Fallback to local storage if Cloudinary fails
+                $validated['gambar'] = $request->file('gambar')->store('kegiatan', 'public');
+            }
         }
 
         $kegiatan->update($validated);
