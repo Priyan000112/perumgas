@@ -284,7 +284,7 @@
                 <div style="background: linear-gradient(135deg, #00563B 0%, #003D2B 100%); border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s; height: 100%;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 40px rgba(0,0,0,0.15)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 30px rgba(0,0,0,0.1)';">
                     @if($berita->gambar)
                         <div style="height: 200px; overflow: hidden; position: relative;">
-                            <img src="{{ asset('storage/' . $berita->gambar) }}" style="width: 100%; height: 100%; object-fit: cover;" alt="{{ $berita->judul }}">
+                            <img src="{{ str_starts_with($berita->gambar, 'http') ? $berita->gambar : asset('storage/' . $berita->gambar) }}" style="width: 100%; height: 100%; object-fit: cover;" alt="{{ $berita->judul }}">
                             <div style="position: absolute; top: 15px; left: 15px;">
                                 <span style="background: {{ $berita->kategori == 'pengumuman' ? '#D4AF37' : 'rgba(0,0,0,0.7)' }}; color: white; padding: 6px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; backdrop-filter: blur(10px);">
                                     {{ ucfirst($berita->kategori) }}

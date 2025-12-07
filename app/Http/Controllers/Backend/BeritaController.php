@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Berita;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
 
 class BeritaController extends Controller
 {
@@ -34,7 +35,10 @@ class BeritaController extends Controller
         $validated['slug'] = Str::slug($validated['judul']);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
+            $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                'folder' => 'rtrw/berita'
+            ])->getSecurePath();
+            $validated['gambar'] = $uploadedFileUrl;
         }
 
         Berita::create($validated);
@@ -61,7 +65,10 @@ class BeritaController extends Controller
         $validated['slug'] = Str::slug($validated['judul']);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('berita', 'public');
+            $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                'folder' => 'rtrw/berita'
+            ])->getSecurePath();
+            $validated['gambar'] = $uploadedFileUrl;
         }
 
         $berita->update($validated);

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Backend;
 use App\Http\Controllers\Controller;
 use App\Models\Kegiatan;
 use Illuminate\Http\Request;
+use CloudinaryLabs\CloudinaryLaravel\Facades\Cloudinary;
 
 class KegiatanController extends Controller
 {
@@ -34,7 +35,10 @@ class KegiatanController extends Controller
         $validated['created_by'] = auth()->id();
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('kegiatan', 'public');
+            $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                'folder' => 'rtrw/kegiatan'
+            ])->getSecurePath();
+            $validated['gambar'] = $uploadedFileUrl;
         }
 
         Kegiatan::create($validated);
@@ -61,7 +65,10 @@ class KegiatanController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('kegiatan', 'public');
+            $uploadedFileUrl = Cloudinary::upload($request->file('gambar')->getRealPath(), [
+                'folder' => 'rtrw/kegiatan'
+            ])->getSecurePath();
+            $validated['gambar'] = $uploadedFileUrl;
         }
 
         $kegiatan->update($validated);
